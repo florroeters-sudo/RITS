@@ -1,0 +1,191 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f4f4;
+  color: #000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 280px;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #fff;
+  touch-action: none;
+  user-select: none;
+}
+
+.page-shape {
+  fill: #000;
+}
+
+.page-shape.is-jammed {
+  animation: zipper-jam-shake 180ms ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes zipper-jam-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  30% {
+    transform: translateX(-2px);
+  }
+
+  65% {
+    transform: translateX(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shape.is-jammed {
+    animation: none;
+  }
+}
+
+.camera-notice {
+  position: fixed;
+  z-index: 6;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgba(20, 20, 20, 0.92);
+  color: #fff;
+  font: 14px/1.4 Arial, Helvetica, sans-serif;
+}
+
+.motion-permission {
+  display: block;
+  margin: 10px auto 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: #fff;
+  color: #141414;
+  font: inherit;
+  cursor: pointer;
+}
+
+.motion-permission[hidden] {
+  display: none;
+}
+
+.motion-permission:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.camera-notice[hidden] {
+  display: none;
+}
+
+.camera-feed-offscreen {
+  position: fixed;
+  top: -2px;
+  left: -2px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camera-feed-debug {
+  position: fixed;
+  z-index: 8;
+  bottom: 12px;
+  left: 12px;
+  width: min(240px, 42vw);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scaleX(-1);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.wave-debug {
+  position: fixed;
+  z-index: 9;
+  top: 12px;
+  left: 12px;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: rgba(20, 20, 20, 0.9);
+  color: #fff;
+  font: 11px/1.4 Arial, Helvetica, sans-serif;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+.shake-debug {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 5px 7px;
+  border-radius: 3px;
+  background: rgba(20, 20, 20, 0.85);
+  color: #fff;
+  font: 11px/1.35 Arial, Helvetica, sans-serif;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f4f4">
+    <title>DE RITS</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css?v=32">
+  </head>
+  <body>
+    <main class="frame" aria-label="Interactieve animatie">
+      <svg class="grid" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <path class="page-shape"></path>
+      </svg>
+      <div class="camera-notice" id="camera-notice" role="status" hidden>
+        <span id="camera-notice-message"></span>
+        <button class="motion-permission" id="motion-permission" type="button" hidden></button>
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="interaction-status">
+        Scroll omhoog om de animatie te sluiten. Houd de rechterpijl ingedrukt om te openen.
+      </p>
+    </main>
+    <script type="module" src="script.js?v=75"></script>
+  </body>
+</html>
